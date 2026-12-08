@@ -1,0 +1,840 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a12"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Kongyō"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a12'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23c8a84b' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23c8a84b' font-family='Georgia'%3EK%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a12'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23c8a84b' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' fill='%23c8a84b' font-family='Georgia'%3EK%3C/text%3E%3C/svg%3E"><link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Kongy%C5%8D%22%2C%22short_name%22%3A%22Kongy%C5%8D%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230a0a12%22%2C%22theme_color%22%3A%22%230a0a12%22%2C%22start_url%22%3A%22.%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage/svg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%253E%253Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%25230a0a12%27/%253E%253Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2722%27%20fill%3D%27none%27%20stroke%3D%27%2523c8a84b%27%20stroke-width%3D%273%27/%253E%253Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-size%3D%2730%27%20text-anchor%3D%27middle%27%20fill%3D%27%2523c8a84b%27%20font-family%3D%27Georgia%27%253EK%253C/text%253E%253C/svg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image/svg%2Bxml%22%7D%5D%7D"><title>Kongyō</title>
+<style>
+:root{--bg:#0a0a12;--cd:#14141f;--ln:#2a2a3d;--tx:#d8d3c8;--md:#8d877c;--gd:#c8a84b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f2e8;--cd:#fffdf7;--ln:#d9d0bb;--tx:#2a2620;--md:#6d665a;--gd:#8a6d12;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#0a0a12;--cd:#14141f;--ln:#2a2a3d;--tx:#d8d3c8;--md:#8d877c;--gd:#c8a84b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Georgia,serif}
+#app{max-width:760px;margin:0 auto;padding:14px}
+h1,h2,h3{font-family:Georgia,serif;color:var(--gd);margin:.3em 0}h1{font-size:24px;letter-spacing:.05em}h2{font-size:19px}h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--md)}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+input,textarea,select{width:100%;margin:3px 0 8px}textarea{min-height:90px}
+button{cursor:pointer}button.p{background:var(--gd);color:#111;border-color:var(--gd);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{margin:0}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:12px;margin:8px 0}
+.sy{--c:#888;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--c);color:var(--c);font-size:17px;position:relative;flex:none;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.sy i{--c:#888;position:absolute;right:-7px;bottom:-6px;width:19px;height:19px;border-radius:50%;border:2px solid var(--c);background:var(--bg);font-size:10px;font-style:normal;display:grid;place-items:center}
+.chip{--c:#888;display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;margin:3px 8px 6px 0;border-color:var(--c)}
+.chip.on{background:color-mix(in srgb,var(--c) 28%,var(--cd))}.chip .sy{width:28px;height:28px;font-size:14px}
+.sub{margin-left:14px;border-left:2px solid var(--ln);padding-left:10px}
+.warn{border-left:3px solid #e0663a;background:color-mix(in srgb,#e0663a 12%,var(--cd));padding:6px 10px;margin:5px 0;border-radius:6px;font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.tabs button{white-space:nowrap}.tabs .on{border-color:var(--gd);color:var(--gd)}
+.av{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--ln);flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.grid img{width:100%;height:150px;object-fit:cover;border-radius:8px;cursor:zoom-in}
+.md{color:var(--md);font-size:14px}pre{white-space:pre-wrap;word-break:break-word;font:14px/1.5 Georgia,serif;margin:0}
+#ov{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:9}#ov img{max-width:96%;max-height:92%}
+
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;border:0;border-radius:0;background:none;font-size:12px;padding:10px 2px;color:var(--md)}nav button.on{color:var(--gd);border-top:2px solid var(--gd)}
+#app{padding-bottom:90px}.sy svg,.sy i svg{width:60%;height:60%}.sy i svg{width:68%;height:68%}
+.gs{border:1px solid var(--ln);border-radius:12px;padding:4px 14px;margin:10px 0;background:var(--cd)}.gs h1{font-size:20px}.gs h2{font-size:17px}.gs table{border-collapse:collapse;display:block;overflow-x:auto}.gs td,.gs th{border:1px solid var(--ln);padding:4px 8px}
+</style></head><body><div id="app"></div><div id="ov"></div>
+<nav><button data-a="nav" data-v="home">Personagens</button><button data-a="nav" data-v="fam">Famílias</button><button data-a="nav" data-v="mundo">Mundo</button><button data-a="nav" data-v="glos">Glossário</button><button data-a="nav" data-v="mais">Mais</button></nav><template id="gl"><section class="gs">
+  <div>Bíblia Completa do Universo</div>
+  <h1>Kongyo</h1>
+  <div>A Energia que Conecta Alma e Existência</div>
+  <div></div>
+  <p>Este documento reúne todas as leis, sistemas e regras do universo — do primeiro princípio do Kongyō até o título mais alto que um ser pode ostentar.</p>
+</section><section class="gs">
+  <div>Prólogo · Lore Fundamental</div>
+  <h2>Os Núcleos — A Estrutura Interna de Todo Ser com Poder</h2>
+
+  <p>Antes de qualquer técnica, antes de qualquer variação, antes de qualquer feitiço — existe o Núcleo. Todo ser com poder carrega dentro de si uma estrutura interna que define como ele se relaciona com a energia que habita. Não é algo que se treina. Não é algo que se escolhe. O Núcleo existe desde o nascimento e só se revela com o tempo — geralmente sob pressão, sob dor, ou sob um momento de domínio tão completo que a verdade sobre si mesmo não pode mais ser ignorada.</p>
+
+  <p>O Núcleo não é visível. Não é mensurável por meios convencionais. Ele é sentido — por aqueles que sabem o que procurar, por singularidades que percebem a extensão de um ser antes mesmo de ele abrir a boca, e pelos próprios portadores que, com o tempo, aprendem a ouvir os limites e as possibilidades do que carregam por dentro.</p>
+
+  <p>Existem <strong>três tipos fundamentais de Núcleo</strong> no universo, cada um com uma natureza distinta e uma funcionalidade própria. O que eles compartilham é a estrutura — Simples, Expandido ou Singular — mas o que essa estrutura significa varia completamente dependendo de qual energia o Núcleo abriga.</p>
+
+  <div>
+    <div>
+      <div>Para praticantes de Mana</div>
+      <div>Núcleo Etéreo</div>
+      <p>O Núcleo Etéreo é a estrutura que define como a Mana flui, se acumula e se expressa em um ser. É ele que determina a predisposição para certas especializações, a intensidade com que a Mana responde à intenção, e os limites do que o corpo consegue canalizar sem se fragmentar. Bruxas, feiticeiros e magos carregam um Núcleo Etéreo — cada um o expressando de forma distinta conforme sua classe.</p>
+    </div>
+    <div>
+      <div>Para dominadores de Kongyō</div>
+      <div>Núcleo Anímico</div>
+      <p>O Núcleo Anímico é a estrutura que sustenta o Kongyō — a energia da alma. Define a capacidade do corpo de carregar e expressar o Kongyō, a afinidade natural com uma variação específica, e até onde o dominador pode ir antes que a pressão comece a desfazer o que ele é. É a fundação silenciosa de cada dominador, presente desde o nascimento e revelada ao longo da vida.</p>
+    </div>
+    <div>
+      <div>Exclusivo dos Makons</div>
+      <div>Núcleo Dual</div>
+      <p>O Núcleo Dual é a coexistência de um Núcleo Etéreo e um Núcleo Anímico no mesmo ser. As duas estruturas não se fundem — elas negociam, em tensão constante. É o que torna os Makons únicos e ao mesmo tempo os coloca em risco permanente: carregar dois núcleos distintos é carregar dois idiomas que nunca param de falar ao mesmo tempo.</p>
+    </div>
+  </div>
+
+  <div>
+    <div>Classificação dos Núcleos — Simples, Expandido e Singular</div>
+    <p>Independente do tipo, todo Núcleo se classifica em um de três níveis de capacidade. Essa classificação se aplica tanto ao Núcleo Etéreo quanto ao Anímico — com significados distintos em cada caso, mas estrutura compartilhada.</p>
+    <div>
+      <div>
+        Simples
+        <p>O mais comum. Define um caminho claro e uma capacidade funcional. Tentar exceder seus limites gera sobrecarga progressiva — não colapso imediato, mas pressão acumulada que eventualmente cobra seu preço.</p>
+      </div>
+      <div>
+        Expandido
+        <p>Raro. Permite uma amplitude maior de expressão — mais variações, mais especializações, mais profundidade. Geralmente só se descobre sob pressão extrema. Não há como testar com segurança.</p>
+      </div>
+      <div>
+        Singular
+        <p>Excepcional e quase lendário. Carrega uma amplitude que transcende o que o corpo deveria suportar. O custo é a fragilidade — qualquer trauma severo pode desestabilizá-lo permanentemente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div>O Núcleo e o Destino</div>
+    <p>O Núcleo não determina o que um ser se torna — determina com o que ele tem que trabalhar. Um Núcleo Simples com domínio absoluto supera um Núcleo Singular em desequilíbrio. A estrutura é o ponto de partida. O que se faz com ela é outra história inteiramente.</p>
+  </div>
+</section><section class="gs">
+  <div>Capítulo I · Kongyō</div>
+  <h2>Os Três Princípios Fundamentais</h2>
+  <p>Todo dominador passa pelos Três Princípios antes de qualquer despertar. Não são técnicas — são a condição mínima para que o Kongyō possa ser tocado com segurança. São a porta de entrada para o Núcleo Anímico.</p>
+
+  <div>
+    <div>Princípio I</div>
+    <div>Serath — Domínio da Mente</div>
+    <p>O primeiro princípio ensina o dominador a sentir e controlar o próprio Kongyō. Exige concentração, disciplina e conexão profunda com a energia interna. Sem esse domínio, qualquer tentativa de uso pode ser ineficaz ou perigosa.</p>
+    <p><strong>Treinamento:</strong> Meditação, respiração controlada e percepção do fluxo interno. <strong>Objetivo:</strong> Equilibrar o Kongyō, evitando desperdício ou descontrole.</p>
+  </div>
+
+  <div>
+    <div>Princípio II</div>
+    <div>Varek — Maestria do Corpo</div>
+    <p>O segundo princípio foca no fortalecimento do corpo para suportar o Kongyō. A energia amplia força, velocidade e resistência — o corpo precisa estar preparado para canalizá-la sem colapsar.</p>
+    <p><strong>Treinamento:</strong> Condicionamento físico, resistência, agilidade e combate corporal. <strong>Objetivo:</strong> Criar um corpo capaz de suportar a pressão do Kongyō sem sofrer danos.</p>
+  </div>
+
+  <div>
+    <div>Princípio III</div>
+    <div>Nalveth — Fluidez da Alma</div>
+    <p>O terceiro princípio ensina o dominador a liberar o Kongyō de forma natural e eficiente. Somente aqueles que conseguem fazer o Kongyō fluir corretamente despertam sua verdadeira afinidade.</p>
+    <p><strong>Treinamento:</strong> Manipulação básica do Kongyō, aprendizado sobre fluxo energético e controle de liberação gradual. <strong>Objetivo:</strong> Fazer o Kongyō fluir sem obstruções pelo Núcleo Anímico.</p>
+  </div>
+</section><section class="gs">
+  <div>Capítulo I · Kongyō</div>
+  <h2>As Quatro Variações</h2>
+  <p>Após dominar os Três Princípios, o Kongyō se manifesta em uma afinidade específica. Essa manifestação não é escolhida — ela emerge da natureza do Núcleo Anímico de cada indivíduo.</p>
+
+  <div>
+    <div>Variação I</div>
+    <div>Kongyō Elementar</div>
+    <p>Manipulação de elementos da natureza. A variação mais comum e de acesso inicial mais direto.</p>
+    <table>
+      <thead><tr><th>Especialização</th><th>Domínio</th></tr></thead>
+      <tbody>
+        <tr><td>Aquon</td><td>Manipulação da água em todas as suas formas</td></tr>
+        <tr><td>Aeryn</td><td>Controle do ar; rajadas cortantes e deslocamento</td></tr>
+        <tr><td>Terrath</td><td>Manipulação do solo; estruturas e tremores</td></tr>
+        <tr><td>Ignarys</td><td>Domínio sobre chamas e calor</td></tr>
+        <tr><td>Velthar</td><td>Produção e controle de eletricidade</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Despertar:</strong> Symphysis — fusão com o elemento; o dominador torna-se intangível a ataques físicos convencionais.</p>
+  </div>
+
+  <div>
+    <div>Variação II</div>
+    <div>Kongyō Atômico</div>
+    <p>Manipulação de átomos e moléculas. Opera na camada mais profunda da matéria, criando fenômenos que transcendem os elementos tradicionais.</p>
+    <table>
+      <thead><tr><th>Especialização</th><th>Domínio</th></tr></thead>
+      <tbody>
+        <tr><td>Solvrak</td><td>Dissolução da matéria ao nível atômico</td></tr>
+        <tr><td>Genvar</td><td>Formação de novos materiais por reorganização molecular</td></tr>
+        <tr><td>Purath</td><td>Geração e manipulação de energia pura</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Despertar:</strong> Katalysis — controle absoluto da matéria; desintegração e reconstrução ao toque.</p>
+  </div>
+
+  <div>
+    <div>Variação III</div>
+    <div>Kongyō Sensorial</div>
+    <p>Percepção ampliada e capacidade de manipular os sentidos de outros. Combina leitura do ambiente com intervenção na mente alheia.</p>
+    <table>
+      <thead><tr><th>Especialização</th><th>Domínio</th></tr></thead>
+      <tbody>
+        <tr><td>Acurath</td><td>Aguçamento dos sentidos a níveis sobre-humanos</td></tr>
+        <tr><td>Velhoris</td><td>Criação de ilusões visuais, sonoras ou táteis</td></tr>
+        <tr><td>Empathos</td><td>Leitura de pensamentos e emoções</td></tr>
+        <tr><td>Kratyon</td><td>Canaliza todo o Kongyō para multiplicar drasticamente os atributos físicos</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Despertar:</strong> Hypersthen — força, velocidade e resistência multiplicadas milhares de vezes.</p>
+  </div>
+
+  <div>
+    <div>Variação IV</div>
+    <div>Kongyō Metafísico</div>
+    <p>Controla conceitos abstratos como tempo, espaço e gravidade. É a variação mais rara e mais cara em energia vital — mas não necessariamente a mais poderosa em combate direto. Sua força está na amplitude do que pode afetar.</p>
+    <table>
+      <thead><tr><th>Especialização</th><th>Domínio</th></tr></thead>
+      <tbody>
+        <tr><td>Voryun</td><td>Teletransporte e manipulação dimensional</td></tr>
+        <tr><td>Graveth</td><td>Controle sobre a força gravitacional</td></tr>
+        <tr><td>Fathan</td><td>Influência sobre probabilidades e eventos futuros</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Despertar:</strong> Theosis — transcendência parcial das leis físicas; o dominador passa a existir em dois planos simultaneamente.</p>
+    <div><div>Sobre o Metafísico</div><p>O Metafísico não é proibido — é raro e exigente. Usuários que o despertam de forma natural têm o Núcleo Anímico completamente ocupado por ele, dificultando outras variações. Mas isso não é uma sentença — é uma limitação estrutural com exceções documentadas.</p></div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo I · Kongyō</div>
+  <h2>Os Despertares</h2>
+  <p>Cada variação possui um único Despertar — um estado superior ativado conscientemente, com custos e riscos proporcionais ao poder gerado.</p>
+
+  <div>
+    <div>
+      <div>Elementar</div>
+      <div>Symphysis</div>
+      <p>O dominador funde-se ao elemento. Aquon em Symphysis dissolve-se em água fluida. Aeryn em Symphysis desaparece no vento. Velthar em Symphysis move-se como relâmpago. O corpo torna-se intangível a ataques físicos convencionais.</p>
+      <div><div>Custo</div><p>Quanto mais tempo mantido, maior o risco de o dominador perder a capacidade de retornar à forma humana. É uma dissolução gradual — reversível se interrompida a tempo.</p></div>
+    </div>
+    <div>
+      <div>Atômico</div>
+      <div>Katalysis</div>
+      <p>O corpo entra em vibração molecular única. Desintegra ou recria qualquer coisa ao toque, cria explosões por instabilidade de partículas, reestrutura matéria em tempo real.</p>
+      <div><div>Custo</div><p>Uso prolongado torna o corpo instável progressivamente — começa com tremores, avança para instabilidade celular.</p></div>
+    </div>
+    <div>
+      <div>Sensorial</div>
+      <div>Hypersthen</div>
+      <p>Todo o Kongyō canalizado para o corpo. Força que pulveriza estruturas, velocidade que desafia percepção visual, resistência que absorve impactos devastadores. Nenhuma outra técnica pode ser usada simultaneamente.</p>
+      <div><div>Custo</div><p>Uso prolongado destrói músculos e órgãos internos progressivamente.</p></div>
+    </div>
+    <div>
+      <div>Metafísico</div>
+      <div>Theosis</div>
+      <p>Existência parcial fora da realidade física. Pode interferir no fluxo do tempo ao redor, remover sua presença da percepção de outros seres, e manipular gravidade em escala local.</p>
+      <div><div>Custo</div><p>Uso prolongado aprofunda o estado de existência dual — retornar completamente ao plano físico torna-se progressivamente mais difícil.</p></div>
+    </div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo I · Kongyō</div>
+  <h2>O Caminho de Duas Variações</h2>
+  <p>Em vez de aprofundar especializações dentro de uma única variação, o dominador pode escolher desenvolver duas variações distintas. A versatilidade gerada é incomparável — mas exige um Núcleo Anímico com capacidade para isso.</p>
+
+  <div>
+    <p>Quem opta por duas variações não desenvolve múltiplas especializações profundas em nenhuma das duas. O que se ganha é a combinação — possibilidades que nenhum especialista consegue replicar.</p>
+    <div>
+      <div><div>Elementar + Atômico</div><p>Elementos que alteram composição molecular ao atingir o alvo.</p></div>
+      <div><div>Sensorial + Atômico</div><p>Percepção que antecipa e desestrutura a matéria simultaneamente.</p></div>
+      <div><div>Elementar + Sensorial</div><p>Controle elemental guiado por leitura de pensamentos e ilusões sobrepostas.</p></div>
+      <div><div>Outras combinações</div><p>Qualquer par pode ser combinado por dominadores de Núcleo Expandido ou Singular. O Metafísico é o mais difícil de combinar com qualquer outra variação.</p></div>
+    </div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo I · Kongyō</div>
+  <h2>Kongen — O Poder Hereditário</h2>
+  <p>O Kongen é o poder que uma linhagem forjou para si mesma ao longo do tempo. Não é aprendido, não é escolhido — é herdado. Ele existe porque alguém antes manifestou algo único, e esse algo sobreviveu no sangue da família.</p>
+
+  <div>
+    <div>O que é o Kongen</div>
+    <p>Todo dominador pode herdar um Kongen, desde que sua linhagem familiar tenha desenvolvido ao longo do tempo uma manifestação de Kongyō que seja genuinamente única. Para ser classificado como Kongen, o poder precisa atender a três condições:</p>
+    <ul>
+      <li>I<div>Exclusividade de LinhagemO poder existe apenas nessa família. Não é uma variação comum, não é uma especialização conhecida. É algo que surgiu nessa linhagem específica e não existe em nenhuma outra.</div></li>
+      <li>II<div>DistintividadeO Kongen diferencia o portador de qualquer outro dominador. Não pode ser confundido com uma técnica comum, não pode ser replicado por treino. Quem o vê reconhece que aquilo não é algo que se aprende.</div></li>
+      <li>III<div>Transmissão pelo SangueO Kongen passa de geração em geração. Nem todo membro da família o manifesta com a mesma intensidade — e em alguns, pode não se manifestar de forma alguma. Mas a essência do poder é reconhecível em todos os portadores da mesma linhagem.</div></li>
+    </ul>
+  </div>
+
+  <div>
+    <div>Como o Kongen se Manifesta</div>
+    <p>O Kongen não precisa ser idêntico em cada membro da família. A essência é a mesma — o poder é reconhecível como da mesma origem — mas a forma como cada indivíduo o expressa é moldada pela sua própria identidade e pelo seu Núcleo Anímico.</p>
+    <p>Um Kongen que na geração anterior se manifestava como visão do futuro pode se expressar na geração seguinte como percepção aguçada de intenções — a mesma raiz, uma expressão diferente.</p>
+    <div><div>Kongen e o Núcleo Anímico</div><p>O Kongen vive no Núcleo Anímico como uma camada adicional — não ocupa o espaço das variações, não compete com as especializações. É uma dimensão separada do poder do dominador, que coexiste com tudo o mais que ele carrega.</p></div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo I · Kongyō</div>
+  <h2>Limitações</h2>
+  <p>As limitações do Kongyō não são sentenças — são estruturas. Elas existem em escala, com sinais, com tempo para reagir. O que define o destino de um dominador não é o limite em si, mas o que ele faz quando começa a senti-lo.</p>
+
+  <div>
+    <div>O Núcleo Anímico e seus Tipos</div>
+    <ul>
+      <li>I<div>Núcleo SimplesA maioria dos dominadores. Suporta uma variação com múltiplas especializações, ou duas variações sem especialização profunda em nenhuma. Exceder isso gera sobrecarga — gradual, perceptível, reversível se tratada.</div></li>
+      <li>II<div>Núcleo ExpandidoRaro. Permite duas variações com especializações moderadas. Geralmente só se revela sob pressão extrema ou em momentos de ruptura pessoal.</div></li>
+      <li>III<div>Núcleo SingularExcepcional. Permite duas variações em profundidade ou três em nível básico. O custo é a sensibilidade — traumas severos podem desestabilizá-lo de formas que levam tempo para se manifestar.</div></li>
+    </ul>
+  </div>
+
+  <div>
+    <div>O Metafísico — Isolamento e Exceções</div>
+    <ul>
+      <li>—<div>Despertar NaturalO Metafísico emergiu espontaneamente. Ocupa o Núcleo quase completamente. Desenvolver outra variação é extremamente difícil — não impossível para Núcleos Expandidos ou Singulares, mas perigoso para Núcleos Simples.</div></li>
+      <li>—<div>Despertar Forçado ou TardioDesenvolvido após outra variação já estabelecida. Coexiste como camada secundária — instável, cara em energia, mas funcionalmente acessível para quem mantém disciplina.</div></li>
+    </ul>
+  </div>
+
+  <div>
+    <div>Estágios de Sobrecarga</div>
+    <ul>
+      <li>I<div>Sobrecarga InicialDor física, perda temporária de controle das habilidades e instabilidade emocional. Sinais claros e reversíveis. Descanso e contenção são suficientes nesse estágio.</div></li>
+      <li>II<div>Erosão da IdentidadeO Kongyō começa a operar sem o consentimento do dominador. Memórias fragmentam, senso de si oscila. Ainda reversível, mas exige intervenção externa.</div></li>
+      <li>III<div>DissoluçãoO Núcleo Anímico perde coerência. O dominador começa a se tornar uma Nympha. Há uma janela estreita onde intervenção extrema ainda pode funcionar — mas raramente é aproveitada.</div></li>
+    </ul>
+  </div>
+</section><section class="gs">
+  <div>Capítulo I · Kongyō</div>
+  <h2>As Nymphas de Kongyō</h2>
+  <p>Quando o Núcleo Anímico perde coerência completamente, o que sobra não é mais um dominador. É uma Nympha — o que resta quando o Kongyō consome tudo que havia de humano em um ser.</p>
+
+  <div>
+    <p>Nymphas de Kongyō são entidades de Kongyō puro — sem emoções, sem pensamento racional, existindo apenas como forças instintivas e destrutivas. Não escolhem. Não planejam. Reagem. Sua presença distorce o ambiente ao redor de formas mensuráveis, e sua existência é considerada uma ameaça estrutural à realidade local.</p>
+    <p>Destruir a forma física de uma Nympha frequentemente apenas dispersa a energia — que pode se reagrupar ou contaminar o ambiente ao redor. Contê-la é mais eficaz que eliminá-la.</p>
+    <div>
+      Sem identidadeSem racionalidadeDistorção ambiental passivaAmeaça estrutural à realidadeCura extremamente rara
+    </div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo II · Eido-Kon</div>
+  <h2>O Sistema Eido-Kon</h2>
+  <p>O Eido-Kon não é uma técnica separada do Kongyō — é uma classe de manifestação dentro dele. Enquanto as variações definem o que o Kongyō manipula, o Eido-Kon define como a alma se relaciona com esse poder.</p>
+
+  <div>
+    <p>O Eido-Kon externaliza estados da existência — não manipula energia, revela a relação mais profunda entre o dominador e sua própria essência. Manifesta-se através de três técnicas fundamentais.</p>
+    <div><div>Regra Central</div><p>A relação com singularidades ocorre exclusivamente no Animexus e no Nythra. O Phyren opera sem qualquer vínculo com singularidades. Qualquer classe pode assinar contratos com singularidades por vias próprias — o Eido-Kon é apenas uma das formas de formalizar essa relação.</p></div>
+  </div>
+
+  <div>
+    <div>Técnica I</div>
+    <div>Phyren — Projeção da Alma</div>
+    <p>A técnica mais crua e arriscada. A alma é externalizada conscientemente no mundo físico ou metafísico. O poder deriva exclusivamente da dominação do próprio ser.</p>
+    <ul>
+      <li>—<div>Manifestação LivreA alma assume formas não fixas moldadas pela identidade emocional e mental — correntes, serpentes, estruturas abstratas, extensões corporais. Exclusiva do Phyren.</div></li>
+      <li>—<div>Manifestação por AnimorphusExtremamente rara. Ocorre quando a alma projetada ganha estrutura semi-independente, formando um Animorphus instável e de alto custo existencial.</div></li>
+    </ul>
+    <div><div>Riscos</div><p>Fragmentação de identidade. Dissociação existencial. Se a alma externalizada for destruída definitivamente, o dominador perde sua alma permanentemente — tornando-se uma entidade sem identidade e sem retorno.</p></div>
+  </div>
+
+  <div>
+    <div>Técnica II</div>
+    <div>Animexus — Fusão Alma–Singularidade</div>
+    <p>A técnica de maior potencial absoluto. A alma funde-se a uma singularidade, formando uma única entidade existencial. O crescimento ocorre apenas quando dominador e singularidade deixam de se reconhecer como dois.</p>
+    <ul>
+      <li>—<div>Forma CongênitaO indivíduo nasce com a singularidade integrada à alma. Cresce junto com emoções, valores e identidade — relação mais estável, progressão mais natural.</div></li>
+      <li>—<div>Forma Híbrida (Selada)A singularidade era um ser livre selado dentro do dominador. A evolução exige construção consciente de aceitação mútua. Sem essa relação, o poder estagna.</div></li>
+    </ul>
+    <table>
+      <thead><tr><th>Fase</th><th>Estado da Fusão</th></tr></thead>
+      <tbody>
+        <tr><td>Fases 1–3</td><td>Poder reduzido — conexão ainda incompleta</td></tr>
+        <tr><td>Fases 4–6</td><td>Expressão plena — fusão funcional</td></tr>
+        <tr><td>Fases 7–9</td><td>Quase total sincronia</td></tr>
+        <tr><td>Fase 10</td><td><strong>Sub-Singularidade</strong> — o dominador torna-se uma sub-singularidade viva</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <div>Técnica III</div>
+    <div>Nythra — Técnica Pactária</div>
+    <p>Baseada em contratos conscientes com singularidades. Não há fusão, não há herança — há acordo. As singularidades se manifestam como Animorphus pactários: entidades autônomas que operam segundo os termos do pacto.</p>
+    <ul>
+      <li>I<div>Apenas uma vertente de singularidadeContratos devem ser com singularidades do mesmo tipo ou natureza. Contratos cruzados são instáveis.</div></li>
+      <li>II<div>Até três contratos ativosUm quarto contrato destrói estruturalmente o Núcleo Anímico.</div></li>
+      <li>III<div>Quebra de contratoCausa dano estrutural progressivo ao Núcleo Anímico. Quebras repetidas levam à incapacidade permanente.</div></li>
+    </ul>
+  </div>
+
+  <div>
+    <div>Elemento Comum</div>
+    <div>Animorphus</div>
+    <p>Entidades de manifestação existencial — extensões estruturadas da alma, da fusão ou do pacto. São o pilar comum das três técnicas do Eido-Kon, mas sua natureza varia profundamente conforme a origem.</p>
+    <div>
+      <div><div>No Phyren</div><p>Instável, alto custo existencial. Forma semi-independente que emerge da alma projetada.</p></div>
+      <div><div>No Animexus</div><p>A forma progressiva da fusão — do Animorphus 1 até a Sub-Singularidade da Fase 10.</p></div>
+      <div><div>No Nythra</div><p>Entidade autônoma pactária que opera segundo os termos do contrato.</p></div>
+    </div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo III · Mana</div>
+  <h2>A Base da Mana</h2>
+  <p>A Mana é a força que fundamenta toda a magia do universo. Diferente do Kongyō — energia da alma e da identidade — a Mana é a energia primordial que existe no sangue, na herança e no mundo. As duas forças coexistem no mesmo universo, separadas mas capazes de se cruzar.</p>
+
+  <div>
+    <div>Natureza da Mana</div>
+    <p>Qualquer pessoa pode nascer com Mana, mas a predisposição é significativamente maior em famílias onde ela já existe. A herança amplifica a probabilidade, não a garante. A Mana não precisa ser despertada como o Kongyō — ela já existe no ser. O que se desenvolve é a capacidade de acessá-la, canalizá-la e expressá-la com intencionalidade.</p>
+    <div><div>Artefatos e a Mana</div><p>Qualquer praticante pode usar artefatos como amplificadores ou direcionadores de precisão. Diferente dos Magos — que dependem do artefato para existir magicamente — para um praticante de Mana o artefato é um veículo que torna a magia mais precisa, não uma necessidade.</p></div>
+  </div>
+
+  <div>
+    <div>Como a Mana se Estrutura</div>
+    <p>O sistema da Mana funciona em duas camadas combinadas: a <strong>Forma de Manifestação</strong> — como a Mana se expressa — e a <strong>Especialização de Conteúdo</strong> — o que ela manipula. Um praticante tem uma forma de manifestação e uma especialização, e é a combinação das duas que define sua identidade dentro do mundo da magia.</p>
+    <p>A exceção são as <strong>Tecelãs</strong> — que são simultaneamente uma forma de manifestação e exigem herança genética específica ligada ao Núcleo Etéreo. Nenhum outro caminho tem essa restrição.</p>
+  </div>
+</section><section class="gs">
+  <div>Capítulo III · Mana</div>
+  <h2>A Prova das Oito</h2>
+  <p>Para ser reconhecido como bruxa, feiticeiro ou mago pela comunidade, o praticante precisa passar pela Prova das Oito — um rito de passagem que existe desde os primeiros clãs. Não é um exame de maestria. É uma prova de amplitude.</p>
+
+  <div>
+    <p>A Prova das Oito exige que o praticante demonstre ao menos um feitiço funcional em cada uma das oito especializações de Mana. Não precisa ser poderoso. Não precisa ser refinado. Precisa ser real — a Mana precisa responder em cada um dos oito caminhos, provando que o Núcleo Etéreo do praticante tem amplitude suficiente para ser chamado de completo.</p>
+
+    <div>
+      <div>IVenarhas</div>
+      <div>IIPrimordas</div>
+      <div>IIIEranthis</div>
+      <div>IVMortharys</div>
+      <div>VVitharus</div>
+      <div>VIOniranthas</div>
+      <div>VIIChaos</div>
+      <div>VIIIVithalys</div>
+    </div>
+
+    <div><div>Chaos e Vithalys na Prova</div><p>As duas especializações mais poderosas são também as mais exigentes na Prova. Um feitiço funcional de Chaos ou Vithalys não precisa ser devastador — mas a Mana precisa genuinamente responder nessa frequência. Muitos praticantes falham na Prova exatamente nesses dois pontos, o que por si só já revela muito sobre o Núcleo Etéreo que carregam.</p></div>
+  </div>
+
+  <div>
+    <div>O que a Prova não é</div>
+    <p>A Prova das Oito não define especialização. Passar por ela não significa que o praticante é igualmente hábil em todos os caminhos — significa apenas que sua Mana tem amplitude suficiente para tocá-los todos. Após a Prova, cada praticante aprofunda o caminho que ressoa com sua identidade e com seu Núcleo Etéreo.</p>
+    <p>Também não é uma prova única e formal em todos os lugares. Alguns clãs a realizam em cerimônias públicas. Outros a exigem em privado, diante de um conselho. Há linhagens onde a Prova é passada de mestre para aprendiz, sem testemunhas. O formato varia — o que não varia é o que ela exige.</p>
+  </div>
+</section><section class="gs">
+  <div>Capítulo III · Mana</div>
+  <h2>As 3 Formas de Manifestação</h2>
+  <p>A forma de manifestação define o canal pelo qual a Mana se expressa. É através dela que o praticante acessa e direciona o conteúdo da sua especialização. Toda magia passa por uma dessas três portas.</p>
+
+  <div>
+    <div>
+      <div>Manifestação I · Herança Genética Obrigatória</div>
+      <div>Tecelãs</div>
+      <p>Manipulam a Mana através de fios invisíveis que tecem a realidade. Criam nós — estruturas de fios entrelaçados que funcionam como feitiços, maldições ou domínios dimensionais. Quando um nó é ativado sobre uma pessoa, ela é transportada para um domínio criado pela Tecelã — uma dimensão própria onde as regras são definidas por ela. Para sair, a pessoa presa precisa encontrar o ponto fraco estrutural do nó e quebrá-lo.</p>
+      <div>Única forma de manifestação que exige herança genética específica no Núcleo Etéreo. Não pode ser aprendida sem predisposição de sangue.</div>
+    </div>
+    <div>
+      <div>Manifestação II</div>
+      <div>Gravantis</div>
+      <p>Expressam a Mana através da matéria gravada. Inscrevem intenção em superfícies, objetos ou corpos — criando feitiços permanentes ou ativados por condição específica. Uma Gravantis poderosa pode preparar magia com antecedência e ativá-la sem estar presente. Seus feitiços existem independentemente dela.</p>
+      <div>Quanto mais complexa a inscrição, mais difícil de apagar. Certas inscrições avançadas são consideradas permanentes.</div>
+    </div>
+    <div>
+      <div>Manifestação III</div>
+      <div>Loquēris</div>
+      <p>A palavra é o feitiço. A voz é o canal. Para uma Loquēris, a intenção precisa ser traduzida em som para existir — o silêncio as desarma, mas quando falam, o efeito é imediato e preciso. Uma Loquēris de alto nível pode nomear algo para existir, ou pronunciar algo para deixar de existir.</p>
+      <div>Silenciá-las é o método mais eficaz de neutralização. Por isso, muitas desenvolvem proteção vocal como primeira linha de defesa.</div>
+    </div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo III · Mana</div>
+  <h2>As 8 Especializações de Conteúdo</h2>
+  <p>A especialização define o que a Mana manipula. Combinada com uma forma de manifestação, completa a identidade mágica de um praticante. Com exceção das Tecelãs, qualquer especialização pode ser acessada por qualquer praticante com Mana. Nenhuma está limitada ao bem ou ao mal — cada uma tem sua escala.</p>
+
+  <div>
+    <div>
+      <div>Especialização I</div>
+      <div>Venarhas</div>
+      <p>Dominam a transformação da matéria. Alquimia, criação de poções, transmutação de substâncias. Uma Venarha avançada identifica a propriedade mágica latente em qualquer material e a ativa — qualquer substância pode se tornar um catalisador nas mãos certas.</p>
+      <div>Escala: de curas simples a venenos que apagam a memória de existência de um ser.</div>
+    </div>
+    <div>
+      <div>Especialização II</div>
+      <div>Primordas</div>
+      <p>Canalizam as forças da natureza diretamente pelo corpo. Diferente do Kongyō Elementar — que opera por controle técnico — a magia das Primordas é instintiva e responde ao estado emocional. Quanto mais intensa a emoção, mais bruta a força que emerge.</p>
+      <div>Escala: de uma brisa gentil a tempestades que redesenham o terreno.</div>
+    </div>
+    <div>
+      <div>Especialização III</div>
+      <div>Eranthis</div>
+      <p>A vertente sombria. Operam com morte, corrupção e pactos com entidades das trevas. Não são necessariamente malignas — são as que transitam onde outros não conseguem. Podem drenar vida, corrompem ambientes, ou negociar com o que existe depois da morte.</p>
+      <div>Escala: de percepção da morte como força natural a controle ativo sobre o que pertence às trevas.</div>
+    </div>
+    <div>
+      <div>Especialização IV</div>
+      <div>Mortharys</div>
+      <p>Manipulam formas e corpos. Podem remodelar matéria viva, alterar aparências de forma permanente, ou transformar a estrutura física de um ser. Uma Mortharys de alto nível não apenas muda a forma — reescreve o que um corpo acredita ser.</p>
+      <div>Escala: de pequenas alterações estéticas a transformações irreversíveis de identidade física.</div>
+    </div>
+    <div>
+      <div>Especialização V</div>
+      <div>Vitharus</div>
+      <p>Dominam a cura e a restauração — mas também sua inversão. A mesma força que fecha feridas pode abri-las. Uma Vitharus entende a vida como um sistema com regras — e pode tanto reforçá-las quanto quebrá-las deliberadamente.</p>
+      <div>Escala: de cura de ferimentos simples a restauração de órgãos destruídos — ou deterioração acelerada de um corpo saudável.</div>
+
+      <div>
+        <div>Estágio Superior · Purificadoras</div>
+        <p>As Purificadoras não são uma especialização separada — são o que uma Vitharus se torna quando atinge o nível mais alto da sua magia e consegue sustentá-la a partir de um estado de intenção completamente pura. Não é um título conquistado por poder. É um estado que só se manifesta quando a praticante não carrega raiva, rancor nem medo no momento do uso. Qualquer impureza interna bloqueia o acesso.</p>
+        <p>Nesse estado, a Mana da Vitharus deixa de curar apenas corpos — ela dissolve. Maldições que outras magias não conseguem tocar se desfazem sob a luz de uma Purificadora. Corrupção das trevas, domínios criados por Eranthis, caos gerado por uma Chaos descontrolada — tudo isso pode ser reorganizado e purificado por uma praticante que atingiu esse estado.</p>
+        <p>O que torna as Purificadoras raras não é a falta de poder — é a raridade de alguém que consegue sustentar intenção completamente limpa no momento em que mais precisaria dela.</p>
+      </div>
+    </div>
+    <div>
+      <div>Especialização VI</div>
+      <div>Oniranthas</div>
+      <p>Operam no espaço entre o sono e a vigília. Podem entrar nos sonhos de outros, plantar experiências, extrair memórias do inconsciente, ou criar pesadelos que causam dano real ao despertar. Uma Onirantha avançada pode habitar o sonho de alguém sem que a pessoa perceba.</p>
+      <div>Escala: de influência suave sobre sonhos a destruição da capacidade de distinguir sonho de realidade.</div>
+    </div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo III · Mana</div>
+  <h2>Chaos & Vithalys — Os Contrapontos</h2>
+  <p>As duas especializações mais poderosas do sistema da Mana. Existem em oposição natural — definidas uma pela existência da outra. Como o yin e o yang: separadas, completas em si mesmas, mas estruturalmente ligadas.</p>
+
+  <div>
+    <div>
+      <div>Especialização VII</div>
+      <div>Chaos</div>
+      <p>Destrutivas e imprevisíveis por natureza. Uma praticante de Chaos não controla o caos — ela é o caos. Seu poder emerge sem padrão fixo, respondendo a um impulso que nem ela mesma consegue sempre prever. Em seu estágio mais alto, pode desintegrar a coerência de qualquer estrutura — mágica, física ou existencial.</p>
+      <div>O maior perigo de uma Chaos não é o inimigo. É ela mesma.</div>
+    </div>
+    <div>
+      <div>Especialização VIII</div>
+      <div>Vithalys</div>
+      <p>Divinas e construtoras por natureza. Uma praticante de Vithalys não cria do nada — ela manifesta o que já existia em potencial. Sua magia é o ato de tornar real o que estava apenas possível. É lenta, profunda e permanente. Em seu estágio mais alto, pode trazer à existência formas de vida inteiramente novas.</p>
+      <div>O que uma Vithalys cria, dificilmente pode ser desfeito — por ela ou por qualquer outro.</div>
+    </div>
+    <div>contrapontos · yin e yang · as mais poderosas do sistema</div>
+  </div>
+
+  <div>
+    <div>A Relação Entre as Duas</div>
+    <p>Chaos e Vithalys não se anulam — se completam. O caos é a condição para que algo novo seja criado. A criação é a única coisa que dá forma ao que o caos desfez. Praticantes das duas especializações raramente se ignoram quando se encontram — há um reconhecimento instintivo de que uma precisa da existência da outra para fazer sentido.</p>
+  </div>
+</section><section class="gs">
+  <div>Capítulo IV · Classes</div>
+  <h2>As Quatro Classes</h2>
+  <p>As classes definem a origem e a natureza do poder — não seu teto. Não são exclusivas do mundo da magia: existem em todo o universo e se cruzam com o Kongyō. O que um ser faz com o que tem depende do indivíduo.</p>
+
+  <div>
+    <div>
+      <div>Classe I</div>
+      <div>Bruxa · Bruxo</div>
+      <div>Núcleo Etéreo · Mana Interna</div>
+      <p>Geram poder de dentro para fora. A Mana nasce deles — não é absorvida nem emprestada. São a classe mais autossuficiente: funcionam em qualquer ambiente, sob qualquer condição.</p>
+      <div>Limite: quando a Mana própria acaba, não há fonte externa. A recuperação depende do descanso do próprio Núcleo Etéreo.</div>
+    </div>
+    <div>
+      <div>Classe II</div>
+      <div>Feiticeiro</div>
+      <div>Núcleo Etéreo · Mana Circulante</div>
+      <p>Operam como condutores. Captam e canalizam a Mana do ambiente — em lugares ricos em energia, seu poder é praticamente ilimitado. Em ambientes áridos, são impotentes.</p>
+      <div>Sem contrato com singularidade, possuem zero reserva interna. O contrato funciona como repositório vivo — a singularidade fornece energia quando o ambiente falha.</div>
+    </div>
+    <div>
+      <div>Classe III</div>
+      <div>Mago</div>
+      <div>Núcleo Etéreo · Via Artefatos</div>
+      <p>O único canal de acesso à magia é o artefato. Sem ele, são civis. Com ele, podem ultrapassar qualquer classe — artefatos não têm as limitações biológicas de um Núcleo Etéreo.</p>
+      <div>Um artefato que carrega uma singularidade selada é um dos objetos mais perigosos do mundo. O mago que o porta não tem teto de poder — tem apenas o limite do artefato.</div>
+    </div>
+    <div>
+      <div>Classe Singular</div>
+      <div>Makon</div>
+      <div>Núcleo Dual · Núcleo Etéreo + Núcleo Anímico</div>
+      <p>Híbridos de bruxa e usuário de Kongyō. Não é classe aprendida — é condição de nascimento. Os dois núcleos coexistem em tensão ativa, regulando-se mutuamente. Encaixam-se tanto como dominadores de Kongyō quanto como praticantes de Mana.</p>
+    </div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo IV · Classes</div>
+  <h2>Os Makons</h2>
+  <p>Os Makons são o produto mais raro e imprevisível da mistura de duas naturezas que jamais deveriam coexistir. Não são bruxas que aprenderam Kongyō. Não são dominadores que estudaram magia. São seres nos quais os dois núcleos vivem no mesmo ser existencial.</p>
+
+  <div>
+    <div>Origem</div>
+    <p>Nascem da união entre uma bruxa portadora de Mana ativa e um dominador de Kongyō que já despertou sua variação. É a interação dos dois núcleos no momento da concepção que determina o resultado. Estima-se que apenas 1 em cada 4 filhos dessa união se torna um Makon verdadeiro.</p>
+  </div>
+
+  <div>
+    <div>O Núcleo Dual</div>
+    <p>Dentro de um Makon, o Núcleo Etéreo e o Núcleo Anímico não se fundem — eles negociam. Quando a Mana pressiona além do limite, o Kongyō a comprime. Quando o Kongyō avança demais, a Mana o dissolve parcialmente. Um equilíbrio dinâmico constante — nunca estático.</p>
+    <div>
+      <div>Núcleo EtéreoHerança da Bruxa</div>
+      <div>⇄</div>
+      <div>Tensão AtivaNÚCLEO DUAL</div>
+      <div>⇄</div>
+      <div>Núcleo AnímicoHerança do Pai</div>
+    </div>
+    <ul>
+      <li>I<div>Estado de EquilíbrioOs dois núcleos coexistem. O Makon acessa Mana e Kongyō livremente, mas nenhum dos dois opera em capacidade máxima. Estado padrão — funcional, controlado, sustentável indefinidamente enquanto o equilíbrio se mantém.</div></li>
+      <li>II<div>Estado de DominânciaO Makon suprime conscientemente um núcleo para ampliar o outro. O ativo opera além do normal. O suprimido gera pressão interna crescente — quanto mais tempo suprimido, maior o custo de reequilibrar.</div></li>
+      <li>III<div>Estado de ColapsoO equilíbrio desalinha além do ponto de retorno. Os núcleos param de se conter e começam a se destruir mutuamente. Resultado: perda permanente de um dos núcleos, ou transformação involuntária.</div></li>
+    </ul>
+  </div>
+
+  <div>
+    <div>Herança e Limitações</div>
+    <ul>
+      <li>—<div>Herança MágicaO Makon herda até duas especializações de Mana, determinadas pela linhagem materna e pela ressonância com sua identidade. Não é escolhido.</div></li>
+      <li>—<div>Herança do KongyōDesperta uma variação normalmente seguindo os Três Princípios — porém mais lentamente. O Núcleo Etéreo interfere no processo, exigindo domínio maior do Serath.</div></li>
+      <li>—<div>Kongen nos MakonsMakons podem herdar um Kongen da linhagem paterna — mas sua expressão será sempre colorida pelo Núcleo Etéreo que carregam. Um Kongen de dominador nas mãos de um Makon pode se manifestar de formas que nenhum membro anterior da família jamais viu.</div></li>
+      <li>—<div>Mana Quase IrrestritaO Núcleo Anímico age como regulador ativo do Núcleo Etéreo — o ciclo nunca para completamente. O limite real não é o volume de energia, mas o equilíbrio entre os dois núcleos.</div></li>
+    </ul>
+  </div>
+</section><section class="gs">
+  <div>Capítulo IV · Classes — Makons</div>
+  <h2>A Síntese</h2>
+  <p>O poder exclusivo dos Makons. Em momentos de domínio absoluto, um Makon pode fundir uma especialização de Mana com sua variação de Kongyō, criando um efeito que nenhum dos dois núcleos poderia gerar sozinho. Não é treinável — ela emerge.</p>
+
+  <div>
+    <p>A Síntese responde a estados de presença total — quando o Makon para de pensar nos dois núcleos como separados e age a partir de um lugar onde ambos são apenas ele. O custo é sempre o mesmo: o equilíbrio do Núcleo Dual fica temporariamente fragilizado após o uso.</p>
+    <div>
+      <div><div>Venarhas + Elementar</div><p>Elementos que alteram composição química ao atingir o alvo — Ignarys que envenena, Aquon que dissolve estruturas vivas.</p></div>
+      <div><div>Oniranthas + Sensorial</div><p>Ilusões que existem tanto no plano físico quanto no inconsciente do alvo — impossíveis de distinguir da realidade.</p></div>
+      <div><div>Primordas + Metafísico</div><p>Forças da natureza combinadas com controle temporal — tempestades que envelhecem, ventos que congelam o momento.</p></div>
+      <div><div>Eranthis + Atômico</div><p>Corrupção gravada na estrutura molecular de um ser — dissolução que começa de dentro e não pode ser detida.</p></div>
+    </div>
+  </div>
+</section><section class="gs">
+  <div>Capítulo V · Títulos</div>
+  <h2>A Hierarquia Ethereum</h2>
+  <p>Ethereum não é concedido por instituições. É reconhecido pelo mundo — por outros Ethereums, por singularidades, e pela própria realidade que reage de forma diferente à presença de quem atingiu esses níveis. Qualquer classe pode ascender. O que determina o título é o domínio, não a origem.</p>
+
+  <div>
+    <div>
+      <div>Nível I</div>
+      <div>Verath</div>
+      <div>Do georgiano · "Despertar"</div>
+    </div>
+    <div>
+      <p>O primeiro título. Um Verath ultrapassou os limites comuns da sua classe e opera em um nível que outros da mesma classe não conseguem replicar. Centenas existem no mundo — mas são reconhecíveis. A diferença entre um Verath e um praticante comum é visível a olho nu para quem sabe o que procurar.</p>
+    </div>
+  </div>
+
+  <div>
+    <div>
+      <div>Nível II</div>
+      <div>Kael'Dor</div>
+      <div>Inventado · "Aquele que dobra"</div>
+    </div>
+    <div>
+      <p>O segundo título marca a transição de excelência para excepcionalidade. Um Kael'Dor não apenas domina sua classe — começa a dobrar as regras dela. Singularidades livres reconhecem um Kael'Dor instintivamente e reagem com mais cautela. Não é obrigação respeitar — mas é instinto.</p>
+    </div>
+  </div>
+
+  <div>
+    <div>
+      <div>Nível III</div>
+      <div>Aurath</div>
+      <div>Coreano + sufixo de permanência</div>
+    </div>
+    <div>
+      <p>O terceiro título é onde a maioria para. Um Aurath é um ser cuja presença remodela o ambiente ao redor — não por esforço, mas por existência passiva. Guerras foram iniciadas por causa de onde um Aurath decidiu morar. Makons têm vantagem aqui — o Núcleo Dual amplifica naturalmente esse campo passivo.</p>
+    </div>
+  </div>
+
+  <div>
+    <div>
+      <div>Nível IV</div>
+      <div>Sōlvaris</div>
+      <div>Latim + japonês · "Dissolve fronteiras"</div>
+    </div>
+    <div>
+      <p>Raro o suficiente para que cada Sōlvaris seja conhecido pelo nome. Não dobra as limitações da sua classe — as transcende. Singularidades de alto nível tratam Sōlvaris como pares, não como mortais. O mundo ao redor de um Sōlvaris em estado ativo sofre distorções mensuráveis.</p>
+    </div>
+  </div>
+
+  <div>
+    <div>
+      <div>Nível V</div>
+      <div>Ethereum</div>
+      <div>Grego · "matéria além da matéria"</div>
+    </div>
+    <div>
+      <p>O título que dá nome ao sistema inteiro. Um Ethereum verdadeiro reescreveu sua própria natureza ao atingir esse nível. A fronteira entre ele e o que ele manipula tornou-se porosa — não pertence completamente à categoria de ser que era antes. Não há confirmação de quantos existem em qualquer momento. Makons são os mais predispostos — mas o título pertence ao indivíduo, não à classe.</p>
+    </div>
+  </div>
+
+  <div>
+    <div>Regra Central dos Títulos</div>
+    <p>O título mede o resultado, não o potencial. Um Makon com Núcleo Dual desequilibrado estagna ou colapsa. Uma bruxa com domínio absoluto do seu Núcleo Etéreo pode ultrapassar um Makon que nunca resolveu o conflito interno. A hierarquia é imparcial.</p>
+  </div>
+</section></template>
+<script>
+const mk=a=>a.map(([id,s,c,d,k,subs])=>({id,s,c,d,k,subs:(subs||[]).map(([i,s2,c2,d2])=>({id:i,s:s2,c:c2,d:d2}))}));
+const CAT={
+classe:mk([
+['Bruxa/Bruxo','☽','#8b52d4','Núcleo Etéreo · Mana interna, autossuficiente.','Limite: sem fonte externa; a Mana só volta com descanso do Núcleo.'],
+['Feiticeiro','✦','#4a90c4','Núcleo Etéreo · Mana circulante, captada do ambiente.','Fraqueza: impotente em ambientes áridos; sem contrato com singularidade não tem reserva.'],
+['Mago','⚚','#4aaa88','Núcleo Etéreo · magia só via artefato.','Fraqueza: sem o artefato é um civil; o teto é o do artefato.'],
+['Dominador','◉','#c8a84b','Núcleo Anímico · usuário de Kongyō. Também: Domon (dia a dia), Eanaidom (formal), Valdaimon (título de honra).','Limite: exceder o Núcleo gera sobrecarga progressiva.'],
+['Makon','☯','#c04a7a','Núcleo Dual · Mana + Kongyō em tensão.','Risco: Colapso dos núcleos, com perda de um deles ou transformação involuntária.']]),
+nivel:mk([
+['Simples','○','#8890aa','Mais comum. Uma variação com especializações, ou duas sem profundidade.','Exceder o limite causa sobrecarga acumulada.'],
+['Expandido','◐','#4a90c4','Raro. Duas variações com especializações moderadas.','Só se revela sob pressão extrema.'],
+['Singular','●','#c8a84b','Quase lendário. Duas variações em profundidade ou três no básico.','Frágil: trauma severo pode desestabilizá-lo para sempre.']]),
+nucleo:mk([
+['Etéreo','❍','#7a6abf','Sustenta a Mana.'],['Anímico','❋','#c8a84b','Sustenta o Kongyō.'],['Dual','⚭','#c04a7a','Etéreo + Anímico em tensão.']]),
+vari:mk([
+['Elementar','❂','#4aaa88','Kongyō Elementar · elementos da natureza.','Despertar Symphysis: funde-se ao elemento e fica intangível. Custo: pode perder a forma humana.',[['Aquon','💧','#4a90c4','Água'],['Aeryn','🌪️','#9bb8c4','Ar'],['Terrath','⛰️','#a07850','Solo'],['Ignarys','🔥','#e0663a','Fogo'],['Velthar','⚡','#e8d44a','Eletricidade']]],
+['Atômico','⚛','#c04a7a','Kongyō Atômico · átomos e moléculas.','Despertar Katalysis: desintegra e recria ao toque. Custo: instabilidade celular progressiva.',[['Solvrak','🫧','#8fd0c0','Dissolução atômica'],['Genvar','🧪','#b080d0','Novos materiais'],['Purath','✨','#f0e090','Energia pura']]],
+['Sensorial','◎','#c47a52','Kongyō Sensorial · percepção e sentidos alheios.','Despertar Hypersthen: corpo multiplicado, sem outras técnicas. Custo: destrói músculos e órgãos.',[['Acurath','👂','#c4a070','Sentidos aguçados'],['Velhoris','🎭','#d08ab0','Ilusões'],['Empathos','💭','#8ab0d0','Leitura de mente e emoção'],['Kratyon','💪','#d06a4a','Atributos físicos multiplicados']]],
+['Metafísico','✧','#8b52d4','Kongyō Metafísico · tempo, espaço e gravidade.','Despertar Theosis: existe em dois planos. Custo: dificuldade crescente de retornar.',[['Voryun','🌀','#6a8be0','Teletransporte'],['Graveth','⬇️','#7a6abf','Gravidade'],['Fathan','🎲','#d0a0e0','Probabilidade']]]]),
+mforma:mk([
+['Tecelã','⌘','#c04a7a','Fios e nós, domínios dimensionais. Exige herança genética.','Fraqueza: o nó tem ponto fraco estrutural.'],
+['Gravantis','⌖','#c8a84b','Inscrições: feitiços permanentes ou condicionais.','Fraqueza: preparar exige tempo.'],
+['Loquēris','♪','#4a90c4','A palavra é o feitiço.','Fraqueza: silenciada, fica desarmada.']]),
+mesp:mk([
+['Venarhas','⚗','#4aaa88','Alquimia e transmutação.'],['Primordas','❦','#7ab04a','Forças da natureza, por instinto e emoção.'],['Eranthis','☠','#6a5a8a','Morte, corrupção e pactos sombrios.'],['Mortharys','⟁','#c47a52','Formas e corpos.'],['Vitharus','✚','#e08aa0','Cura e sua inversão. Pode chegar a Purificadora.'],['Oniranthas','☾','#6a8be0','Sonhos e memória.'],['Chaos','☄','#e0663a','Destruição imprevisível. O maior perigo é ela mesma.'],['Vithalys','☀','#e8d44a','Criação permanente do que era possível.']]),
+eido:mk([
+['Phyren','◌','#8890aa','Projeção da alma, sem singularidades.','Risco: fragmentação; se a alma projetada for destruída, perde-se a alma.'],
+['Animexus','∞','#c04a7a','Fusão alma–singularidade, fases 1 a 10.','Fases 1–3 poder reduzido; 4–6 pleno; 7–9 quase total; 10 Sub-Singularidade.'],
+['Nythra','✎','#4a90c4','Pacto com singularidades, até 3 contratos.','Quebra de contrato causa dano progressivo ao Núcleo Anímico.']]),
+titulo:mk([
+['Verath','Ⅰ','#8890aa','Ultrapassou os limites da classe.'],['Kael\'Dor','Ⅱ','#4a90c4','Começa a dobrar as regras da classe.'],['Aurath','Ⅲ','#4aaa88','Sua presença remodela o ambiente.'],['Sōlvaris','Ⅳ','#c8a84b','Transcende a classe; tratado como par por singularidades.'],['Ethereum','Ⅴ','#c04a7a','Reescreveu a própria natureza.']])};
+const ARMAS0=[['Espada','⚔'],['Lança','↟'],['Arco','➶'],['Arma de haste','⚲'],['Arremesso','✶'],['Arma pesada','⚒'],['Artefato','✪'],['Desarmado','✊']];
+const LBL={classe:'Classe',nivel:'Nível do Núcleo',vari:'Variações do Kongyō',mforma:'Forma de Mana',mesp:'Especialização de Mana',eido:'Eido-Kon',titulo:'Título Ethereum'};
+const K=c=>['Dominador','Makon'].includes(c.b.classe), M=c=>['Bruxa/Bruxo','Feiticeiro','Mago','Makon'].includes(c.b.classe);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const get=(k,id)=>CAT[k].find(x=>x.id===id);
+const sy=(it,sub)=>`<span class="sy" style="--c:${it.c}" title="${esc(it.id)}">${it.s}${sub?`<i style="--c:${sub.c}">${IC[sub.id]?svg(IC[sub.id]):sub.s}</i>`:''}</span>`;
+let S={db:{chars:[],armas:ARMAS0.map(a=>({n:a[0],s:a[1]}))},v:'home',cur:null,tab:'ficha',q:'',arm:'',msg:'',out:''};
+let T;const idb=()=>new Promise((r,j)=>{const q=indexedDB.open('kongyo',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=j});
+async function load(){try{const d=await idb();return await new Promise(r=>{const g=d.transaction('k').objectStore('k').get('db');g.onsuccess=()=>r(g.result);g.onerror=()=>r()})}catch(e){}}
+function save(){clearTimeout(T);T=setTimeout(async()=>{try{const d=await idb();d.transaction('k','readwrite').objectStore('k').put(S.db,'db')}catch(e){}},400)}
+const ch=()=>S.db.chars.find(c=>c.id===S.cur);
+const newC=()=>({id:'c'+Date.now(),name:'Novo personagem',fam:'',grp:'',desc:'',notes:'',vis:'',age:'',marca:'',lacos:'',photos:[],power:'',b:{classe:'',nivel:'Simples',vari:[],esp:[],forma:'',mesp:[],eido:'',ctr:1,fase:1,titulo:'',armas:[],kongen:'',art:'',contrato:false,heranca:false}});
+function chips(c,k,multi){return CAT[k].map(it=>{const on=multi?c.b[k].includes(it.id):c.b[k]===it.id;return `<button class="chip ${on?'on':''}" style="--c:${it.c}" data-a="${multi?'tm':'ts'}" data-k="${k}" data-v="${esc(it.id)}">${sy(it)}${esc(it.id)}</button>`}).join('')}
+function check(c){const b=c.b,w=[],n=b.vari.length;
+if(!b.classe)w.push('Escolha a classe.');
+if(K(c)&&b.nivel==='Simples'&&n>=2&&b.esp.length)w.push('Núcleo Simples com duas variações não tem especialização profunda em nenhuma.');
+if(K(c)&&b.vari.includes('Metafísico')&&n>1&&b.nivel==='Simples')w.push('Metafísico junto de outra variação é perigoso para Núcleo Simples.');
+if(K(c)&&b.nivel==='Singular'&&n===3)w.push('Três variações só em nível básico.');
+if(b.classe==='Feiticeiro'&&!b.contrato)w.push('Feiticeiro sem contrato com singularidade tem reserva zero.');
+if(b.classe==='Mago'&&!b.art.trim())w.push('Mago precisa de um artefato.');
+if(M(c)&&b.forma==='Tecelã'&&!b.heranca)w.push('Tecelã exige herança genética no Núcleo Etéreo.');
+if(M(c)&&b.mesp.includes('Vitharus'))w.push('Vitharus pode chegar a Purificadora só com intenção totalmente pura.');
+if(K(c)&&b.eido==='Phyren'&&b.vari.length===0)w.push('Phyren é uma técnica do Kongyō; defina a variação.');
+return w}
+function lim(c){const b=c.b;return{vari:b.nivel==='Singular'?3:2,mesp:b.classe==='Makon'?2:1}}
+function symRow(c){const b=c.b,o=[];if(b.classe)o.push(sy(get('classe',b.classe)));
+const nu=K(c)&&M(c)?'Dual':K(c)?'Anímico':M(c)?'Etéreo':'';if(nu)o.push(sy(get('nucleo',nu)));
+if(b.nivel)o.push(sy(get('nivel',b.nivel)));
+b.vari.forEach(v=>{const V=get('vari',v);const sp=b.esp.filter(e=>V.subs.some(x=>x.id===e));if(sp.length)sp.forEach(e=>o.push(sy(V,V.subs.find(x=>x.id===e))));else o.push(sy(V))});
+if(M(c)&&b.forma)o.push(sy(get('mforma',b.forma)));if(M(c))b.mesp.forEach(m=>o.push(sy(get('mesp',m))));
+if(K(c)&&b.eido)o.push(sy(get('eido',b.eido)));if(b.titulo)o.push(sy(get('titulo',b.titulo)));
+return `<div class="row" style="gap:10px;margin:6px 0">${o.join('')}</div>`}
+function home(){const q=S.q.toLowerCase(),L=S.db.chars.filter(c=>(c.name+c.fam+c.grp).toLowerCase().includes(q)),G={};
+L.forEach(c=>(G[c.grp||'Sem grupo']=G[c.grp||'Sem grupo']||[]).push(c));
+return `<h1>KONGYO · Fichas</h1><div class="row"><button class="p" data-a="new">+ Personagem</button><button data-a="v" data-v="leg">Legenda</button><button data-a="v" data-v="arm">Armas</button><button data-a="v" data-v="bkp">Backup</button></div>
+<input data-a="q" placeholder="Buscar por nome, família ou grupo" value="${esc(S.q)}">
+${!L.length?'<p class="md">Nenhum personagem ainda. Toque em “+ Personagem”.</p>':''}
+${Object.keys(G).sort().map(g=>`<h3>${esc(g)}</h3>`+G[g].map(c=>`<div class="card" data-a="open" data-v="${c.id}" style="cursor:pointer"><div class="row">${c.photos[0]?`<img class="av" src="${c.photos[0].src}">`:'<div class="av"></div>'}<div><b>${esc(c.name)}</b><div class="md">${esc(c.fam)}</div></div></div>${symRow(c)}</div>`).join('')).join('')}`}
+function chipsVari(c){const L=lim(c);return CAT.vari.map(V=>{const on=c.b.vari.includes(V.id);return `<button class="chip ${on?'on':''}" style="--c:${V.c}" data-a="tv" data-v="${V.id}">${sy(V)}${V.id}</button>`+(on?`<div class="sub md">${V.d}<br>${V.subs.map(s=>`<button class="chip ${c.b.esp.includes(s.id)?'on':''}" style="--c:${s.c}" data-a="te" data-v="${s.id}">${sy(V,s)}${s.id}</button>`).join('')}</div>`:'')}).join('')}
+function montar(c){const b=c.b,w=check(c),L=lim(c);
+return `${w.map(x=>`<div class="warn">${esc(x)}</div>`).join('')}${symRow(c)}
+<h3>${LBL.classe}</h3>${chips(c,'classe')}<p class="md">${b.classe?get('classe',b.classe).d:''}</p>
+<h3>${LBL.nivel}</h3>${chips(c,'nivel')}<p class="md">${get('nivel',b.nivel).d}</p>
+${K(c)?`<h3>${LBL.vari} (máx. ${L.vari})</h3>${chipsVari(c)}
+<label class="md">Kongen da família</label><input data-f="b.kongen" placeholder="Poder hereditário, se houver" value="${esc(b.kongen)}"><p class="md">Critérios: exclusivo da linhagem, distintivo, transmitido pelo sangue.</p>
+<h3>${LBL.eido}</h3>${chips(c,'eido')}
+${b.eido==='Nythra'?`<label class="md">Contratos ativos (máx. 3)</label><input type="number" min="1" max="3" data-f="b.ctr" value="${b.ctr}">`:''}
+${b.eido==='Animexus'?`<label class="md">Fase da fusão (1 a 10)</label><input type="number" min="1" max="10" data-f="b.fase" value="${b.fase}">`:''}`:''}
+${M(c)?`<h3>${LBL.mforma}</h3>${chips(c,'mforma')}
+${b.forma==='Tecelã'?`<label class="md"><input type="checkbox" data-f="b.heranca" ${b.heranca?'checked':''} style="width:auto"> Herança genética confirmada</label>`:''}
+<h3>${LBL.mesp} (máx. ${L.mesp})</h3>${chips(c,'mesp',1)}
+${b.classe==='Feiticeiro'?`<label class="md"><input type="checkbox" data-f="b.contrato" ${b.contrato?'checked':''} style="width:auto"> Tem contrato com singularidade</label>`:''}
+${b.classe==='Mago'?`<input data-f="b.art" placeholder="Artefato" value="${esc(b.art)}">`:''}`:''}
+<h3>Armas</h3>${S.db.armas.map(a=>`<button class="chip ${b.armas.includes(a.n)?'on':''}" style="--c:#c8a84b" data-a="tw" data-v="${esc(a.n)}"><span class="sy" style="--c:#c8a84b">${esc(a.s)}</span>${esc(a.n)}</button>`).join('')}
+<h3>${LBL.titulo}</h3>${chips(c,'titulo')}`}
+const P=[['Contido','Foco estreito: domina bem uma só expressão do poder, o resto fica no básico. Custo leve: cansaço e pressão acumulada.'],['Equilibrado','Poder versátil, com um ponto forte claro. Custo médio: o uso intenso deixa o personagem vulnerável por um tempo.'],['Ambicioso','Poder amplo e de alto impacto. Custo alto: cada uso forte cobra um preço real, e há uma fraqueza que um inimigo pode explorar.']];
+function resumo(c){const b=c.b,o=[];o.push(`${c.name}${c.fam?' · família '+c.fam:''}`);
+o.push(`Classe: ${b.classe||'—'} · Núcleo ${K(c)&&M(c)?'Dual':K(c)?'Anímico':'Etéreo'} ${b.nivel}`);
+if(K(c))b.vari.forEach(v=>{const V=get('vari',v),sp=V.subs.filter(s=>b.esp.includes(s.id));o.push(`Kongyō ${V.id}: ${V.d}${sp.length?' Especialização: '+sp.map(s=>s.id+' ('+s.d+')').join(', ')+'.':''}\n  ${V.k}`)});
+if(K(c)&&b.kongen)o.push('Kongen: '+b.kongen);
+if(K(c)&&b.eido){const E=get('eido',b.eido);o.push(`Eido-Kon ${E.id}: ${E.d}${b.eido==='Nythra'?' Contratos: '+b.ctr+'.':''}${b.eido==='Animexus'?' Fase '+b.fase+'.':''} ${E.k}`)}
+if(M(c)&&b.forma){const F=get('mforma',b.forma);o.push(`Mana — ${F.id}: ${F.d} ${F.k}`)}
+if(M(c))b.mesp.forEach(m=>o.push(`Mana — ${m}: ${get('mesp',m).d}`));
+if(b.armas.length)o.push('Armas: '+b.armas.join(', '));if(b.titulo)o.push(`Título: ${b.titulo} — ${get('titulo',b.titulo).d}`);
+if(b.classe)o.push(get('classe',b.classe).k);o.push(get('nivel',b.nivel).k);return o.join('\n')}
+function gen(c){const r=resumo(c);return P.map(([n,t],i)=>`OPÇÃO ${i+1} · ${n.toUpperCase()}\n${r}\nTom do poder: ${t}`).join('\n\n———\n\n')}
+function pedido(c){return `Você conhece o universo Kongyo: Kongyō é a energia da alma (Núcleo Anímico; 4 variações: Elementar, Atômico, Sensorial, Metafísico; cada uma com um único Despertar de alto custo). Mana é a energia do sangue (Núcleo Etéreo; 3 formas Tecelã/Gravantis/Loquēris e 8 especializações). Makons têm Núcleo Dual. Núcleos são Simples, Expandido ou Singular e limitam variações. Eido-Kon: Phyren, Animexus, Nythra (até 3 contratos). Títulos: Verath, Kael'Dor, Aurath, Sōlvaris, Ethereum.\n\nSELEÇÃO DO PERSONAGEM:\n${resumo(c)}\n\nMINHA VISÃO: ${c.vis||'(sem texto, use só a seleção)'}\n\nPEDIDO: crie 3 opções de poderes/especialização desse personagem, em níveis de equilíbrio diferentes (Contido, Equilibrado, Ambicioso). Cada opção: descrição completa, custo, limite e fraqueza. Respeite as regras do universo. O personagem não pode ficar forte a ponto de tirar a graça da história.`}
+function ficha(c){const t=S.tab;
+const tabs=[['ficha','Ficha'],['montar','Montar'],['poder','Poder'],['gal','Galeria']].map(([k,n])=>`<button class="${t===k?'on':''}" data-a="tab" data-v="${k}">${n}</button>`).join('');
+let b='';
+if(t==='ficha')b=`<label class="md">Nome</label><input data-f="name" value="${esc(c.name)}"><label class="md">Família</label><input data-f="fam" value="${esc(c.fam)}"><label class="md">Grupo / aliança (ex.: trio de Cornélios)</label><input data-f="grp" value="${esc(c.grp)}"><label class="md">Descrição</label><textarea data-f="desc">${esc(c.desc)}</textarea><label class="md">Notas</label><textarea data-f="notes">${esc(c.notes)}</textarea>${symRow(c)}<button data-a="del">${S.arm==='c'?'Toque de novo para apagar':'Apagar personagem'}</button>`;
+if(t==='montar')b=montar(c);
+if(t==='poder')b=`<label class="md">Minha visão do personagem</label><textarea data-f="vis">${esc(c.vis)}</textarea><div class="row"><button class="p" data-a="gen">Gerar 3 opções</button><button data-a="ped">Pedido para o Claude</button></div>${S.out?`<div class="card"><pre>${esc(S.out)}</pre></div><button data-a="cp">Copiar</button> <button data-a="usar">Salvar na ficha</button>`:''}<p class="md">${S.msg}</p><h3>Poder salvo</h3><textarea data-f="power" style="min-height:160px">${esc(c.power)}</textarea>`;
+if(t==='gal')b=`<div class="row"><select id="lb" style="width:auto"><option>Ação</option><option>Estática</option><option>Outra</option></select><input type="file" id="fi" accept="image/*" multiple style="width:auto"></div><div class="grid">${c.photos.map((p,i)=>`<div><img src="${p.src}" data-a="zoom" data-v="${i}"><div class="md">${esc(p.l)}</div><button data-a="dp" data-v="${i}">${S.arm==='p'+i?'Confirmar':'Apagar'}</button></div>`).join('')}</div>`;
+return `<button data-a="v" data-v="home">← Voltar</button><h2>${esc(c.name)}</h2><div class="tabs">${tabs}</div>${b}`}
+function leg(){return `<button data-a="v" data-v="home">← Voltar</button><h1>Legenda</h1><p class="md">Símbolo grande: categoria. Símbolo pequeno no canto: subespecialização. Cada um tem sua cor.</p>`+['classe','nivel','nucleo','vari','mforma','mesp','eido','titulo'].map(k=>`<h3>${LBL[k]||'Núcleo'}</h3>`+CAT[k].map(it=>`<div class="card"><div class="row">${sy(it)}<div><b>${esc(it.id)}</b><div class="md">${esc(it.d)}</div></div></div>${it.subs.length?`<div class="sub">${it.subs.map(s=>`<div class="row" style="margin:6px 0">${sy(it,s)}<span><b>${s.id}</b> <span class="md">${s.d}</span></span></div>`).join('')}</div>`:''}</div>`).join('')).join('')}
+function arm(){return `<button data-a="v" data-v="home">← Voltar</button><h1>Armas</h1><p class="md">Toque numa arma para removê-la.</p>${S.db.armas.map((a,i)=>`<button class="chip" style="--c:#c8a84b" data-a="ra" data-v="${i}"><span class="sy" style="--c:#c8a84b">${esc(a.s)}</span>${esc(a.n)}</button>`).join('')}<div class="row" style="margin-top:10px"><input id="na" placeholder="Nova arma" style="width:60%"><button class="p" data-a="aa">Adicionar</button></div>`}
+function bkp(){return `<button data-a="v" data-v="home">← Voltar</button><h1>Backup</h1><p class="md">Os dados ficam só neste navegador. Exporte um arquivo (com fotos) de tempos em tempos.</p><div class="row"><button class="p" data-a="exp">Exportar backup</button><input type="file" id="imp" accept=".json" style="width:auto"></div><p class="md">${S.msg}</p>${S.out?`<textarea readonly>${esc(S.out)}</textarea>`:''}`}
+function render(){const a=document.getElementById('app'),c=ch();a.innerHTML=S.v==='ficha'&&c?ficha(c):S.v==='leg'?leg():S.v==='arm'?arm():S.v==='bkp'?bkp():home();
+const fi=document.getElementById('fi');if(fi)fi.onchange=()=>upl(fi.files);const im=document.getElementById('imp');if(im)im.onchange=()=>imp(im.files[0])}
+function shrink(f){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),cv=document.createElement('canvas');cv.width=i.width*k;cv.height=i.height*k;cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);r(cv.toDataURL('image/jpeg',.78))};i.src=fr.result};fr.readAsDataURL(f)})}
+async function upl(fs){const c=ch(),l=document.getElementById('lb').value;for(const f of fs)c.photos.push({src:await shrink(f),l});save();render()}
+async function imp(f){if(!f)return;try{const d=JSON.parse(await f.text());d.chars.forEach(n=>{const i=S.db.chars.findIndex(x=>x.id===n.id);i<0?S.db.chars.push(n):S.db.chars[i]=n});if(d.armas)S.db.armas=d.armas;save();S.msg='Backup importado.'}catch(e){S.msg='Arquivo inválido.'}render()}
+function setPath(o,p,v){const k=p.split('.');while(k.length>1)o=o[k.shift()];o[k[0]]=v}
+
+const IC={Aquon:'<path d="M12 3C8 9 6 12 6 15a6 6 0 0012 0c0-3-2-6-6-12z"/>',Aeryn:'<path d="M3 9h11a3 3 0 10-3-3M3 15h15a3 3 0 11-3 3M3 12h8"/>',Terrath:'<path d="M3 19l6-11 4 6 3-4 5 9z"/>',Ignarys:'<path d="M12 3c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/>',Velthar:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>',Solvrak:'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="10" r="2"/><circle cx="10" cy="17" r="1.5"/><circle cx="17" cy="17" r="1"/>',Genvar:'<path d="M12 3l7 4v10l-7 4-7-4V7zM12 12l7-5M12 12v9M12 12L5 7"/>',Purath:'<path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/>',Acurath:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',Velhoris:'<path d="M4 6h16v6c0 5-4 8-8 8s-8-3-8-8zM8 11h2M14 11h2M9 15c1 1 5 1 6 0"/>',Empathos:'<path d="M12 20S4 14 4 9a4 4 0 018-1 4 4 0 018 1c0 5-8 11-8 11z"/>',Kratyon:'<path d="M5 18l7-7 7 7M5 12l7-7 7 7"/>',Voryun:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4"/>',Graveth:'<path d="M12 3v14M6 12l6 6 6-6M5 21h14"/>',Fathan:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>'};
+const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const NOMES=[["Shizenkon","Kongyō Elementar"],["Genzōkon","Kongyō Atômico"],["Kankakukon","Kongyō Sensorial"],["Shinkon (variação)","Kongyō Metafísico"],["Chōkon","Symphysis"],["Kaikon","Katalysis"],["Kratyon Absoluto","Hypersthen"],["Shinkon Zetsuen","Theosis"]];
+const OLEV=`Olev Corazón tem dezoito anos, Núcleo Expandido, e uma paciência que os outros caçadores confundem com frieza. Fica na margem, observando, e quem não a conhece acha que ela está com medo. Não está. Com Acurath, lê o tendão que tensiona antes do golpe, o ombro que gira meio grau antes da estocada. Quando se aproxima, já sabe para onde o inimigo vai.
+
+O Empathos nela não lê emoção. Os Corazón nunca sentiram o que o outro sente. Ela acende. Um toque, ou um olhar sustentado um segundo a mais, e o corpo do outro passa a doer onde não há ferida: um joelho intacto, o ponto entre as costelas onde ninguém pensa em sentir dor até sentir. Por isso a Coração Espinhoso, longa, fina, de vinco espiral, forjada pelos Deminos Ferreiros, não existe para matar. Existe para abrir um ponto onde acender. Um corte raso basta, e a dor do inimigo faz o resto.
+
+Quando o desespero chega ao ponto, entra o Kratyon. O corpo magro dela cruza o espaço num instante que ninguém espera, e o golpe cai em quem já estava ocupado demais sentindo para se defender. Um só. As três especializações puxam da mesma reserva, e ela sabe o que custa usar as três na mesma luta, então escolhe. Às vezes escolhe errado.
+
+O preço vem depois. A espada devolve a décima parte de cada dor que ela causou. Olev passa a noite queimando sem ferida alguma, e ninguém acredita quando ela conta. Então parou de contar e ri quando perguntam por que está com aquele jeito.
+
+É Corazón, a Casa da Dor, Caçadores do Véu, e carrega um Kongen ainda adormecido, os Olhos de Safira, que só vêm depois de um grande sacrifício. Quem a vê lutar pela primeira vez acha que ela está se divertindo. Quem a vê pela segunda entende que ela está.`;
+function seed(){const c=newC();Object.assign(c,{name:'Olev Corazón',age:'18',fam:'Corazón',desc:OLEV,marca:'Os Corazón nunca sentiram o que o outro sente: o Empathos dela acende a dor em vez de ler emoção.'});Object.assign(c.b,{classe:'Dominador',nivel:'Expandido',vari:['Sensorial'],esp:['Acurath','Empathos','Kratyon'],armas:['Espada'],kongen:'Olhos de Safira (ainda adormecido)'});S.db.chars.push(c);S.db.ent.fam.push({id:'f1',name:'Corazón',epi:'Casa da Dor',ofi:'Caçadores do Véu',kongen:'Olhos de Safira',hist:'',notes:'',up:''})}
+const FLD={fam:[['name','Nome'],['epi','Epíteto (ex.: Casa da Dor)'],['ofi','Ofício (ex.: Caçadores do Véu)'],['kongen','Kongen'],['up','Província que domina'],['hist','História',1],['notes','Notas',1]],prov:[['name','Nome'],['up','Domínio'],['hist','História',1],['notes','Notas',1]],dom:[['name','Nome'],['hist','História',1],['notes','Notas',1]]};
+const KN={fam:'Famílias',prov:'Províncias',dom:'Domínios'},E=k=>S.db.ent[k];
+const same=(a,b)=>(a||'').trim().toLowerCase()===(b||'').trim().toLowerCase();
+function sync(){S.db.chars.forEach(c=>{const n=c.fam.trim();if(n&&!E('fam').some(e=>same(e.name,n)))E('fam').push({id:'f'+Date.now()+Math.random(),name:n})})}
+function memb(k,e){return k==='fam'?S.db.chars.filter(c=>same(c.fam,e.name)):k==='prov'?E('fam').filter(f=>same(f.up,e.name)):E('prov').filter(p=>same(p.up,e.name))}
+function home(){const q=S.q.toLowerCase(),L=S.db.chars.filter(c=>(c.name+c.fam+c.grp).toLowerCase().includes(q)),G={};
+L.forEach(c=>(G[c.fam||'Sem família']=G[c.fam||'Sem família']||[]).push(c));
+return `<h1>Personagens</h1><div class="row"><button class="p" data-a="new">+ Personagem</button></div><input data-a="q" placeholder="Buscar por nome, família ou grupo" value="${esc(S.q)}">${!L.length?'<p class="md">Nenhum personagem ainda.</p>':''}${Object.keys(G).sort().map(g=>`<h3>${esc(g)}</h3>`+G[g].map(c=>`<div class="card" data-a="open" data-v="${c.id}" style="cursor:pointer"><div class="row">${c.photos[0]?`<img class="av" src="${c.photos[0].src}">`:'<div class="av"></div>'}<div><b>${esc(c.name)}</b><div class="md">${esc(c.grp)}</div></div></div>${symRow(c)}</div>`).join('')).join('')}`}
+function entList(){const k=S.k;if(k==='fam')sync();const sw=k==='fam'?'':`<div class="tabs"><button class="${k==='prov'?'on':''}" data-a="sk" data-v="prov">Províncias</button><button class="${k==='dom'?'on':''}" data-a="sk" data-v="dom">Domínios</button></div>`;
+return `<h1>${k==='fam'?'Famílias':'Mundo'}</h1>${sw}<button class="p" data-a="ne">+ Nova</button>${E(k).map(e=>`<div class="card" data-a="oe" data-v="${e.id}" style="cursor:pointer"><b>${esc(e.name)}</b>${e.epi?` · <span class="md">${esc(e.epi)}</span>`:''}<div class="md">${memb(k,e).length} ${k==='fam'?'personagem(ns)':k==='prov'?'família(s)':'província(s)'}</div></div>`).join('')||'<p class="md">Vazio por enquanto.</p>'}`}
+function entForm(){const k=S.k,e=E(k).find(x=>x.id===S.eid);if(!e)return entList();const par=k==='fam'?'prov':'dom';
+return `<button data-a="eb">← Voltar</button><h2>${esc(e.name)}</h2>${FLD[k].map(([f,l,t])=>`<label class="md">${l}</label>${t?`<textarea data-e="${f}">${esc(e[f])}</textarea>`:`<input data-e="${f}" value="${esc(e[f])}" ${f==='up'?'list="dl"':''}>`}`).join('')}<datalist id="dl">${k==='dom'?'':E(par).map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist>
+<h3>${k==='fam'?'Personagens':k==='prov'?'Famílias':'Províncias'}</h3>${memb(k,e).map(m=>k==='fam'?`<div class="card" data-a="open" data-v="${m.id}" style="cursor:pointer"><b>${esc(m.name)}</b>${symRow(m)}</div>`:`<div class="card" data-a="oe2" data-v="${m.id}" data-k="${k==='prov'?'fam':'prov'}" style="cursor:pointer"><b>${esc(m.name)}</b></div>`).join('')||'<p class="md">Ninguém ainda.</p>'}<button data-a="de">${S.arm==='e'?'Toque de novo para apagar':'Apagar'}</button>`}
+function GL(){const q=(S.gq||'').toLowerCase();return [...document.getElementById('gl').content.querySelectorAll('section')].filter(s=>s.textContent.toLowerCase().includes(q)).map(s=>s.outerHTML).join('')||'<p class="md">Nada encontrado.</p>'}
+function glos(){const sw=`<div class="tabs"><button class="${S.gl!=='s'?'on':''}" data-a="gl" data-v="b">Bíblia completa</button><button class="${S.gl==='s'?'on':''}" data-a="gl" data-v="s">Símbolos</button><button class="${S.gl==='n'?'on':''}" data-a="gl" data-v="n">Nomes antigos</button></div>`;
+if(S.gl==='n')return sw+`<p class="md">Tabela de consulta: nome antigo → nome atual.</p>`+NOMES.map(([a,b])=>`<div class="card"><s class="md">${a}</s> → <b>${b}</b></div>`).join('');
+return S.gl==='s'?sw+leg().replace(/^<button[^>]*>.*?<\/button>/,''):`${sw}<input data-a="gq" placeholder="Buscar no glossário" value="${esc(S.gq||'')}"><div id="gb">${GL()}</div>`}
+function mais(){return `<h1>Mais</h1><p class="md">Para usar como app no celular: abra o menu do navegador e escolha “Adicionar à tela inicial”.</p><div class="row"><button data-a="mv" data-v="arm">Armas</button><button data-a="mv" data-v="bkp">Backup</button></div>`}
+function gen(c){const b=c.b,n=b.nivel;return `${c.name} tem ${c.age||'__'} anos, Núcleo ${n}, e [um traço dela que os outros interpretam errado]. [Como se comporta antes de lutar.]\n\n`+(K(c)&&b.esp.length?b.esp.map(e=>`${e}: [o que faz nela${c.marca?', com a marca da família: '+c.marca:''}]`).join('\n')+'\n[Como as especializações se encaixam e fecham a luta.]\n\n':'')+`[Limite do Núcleo ${n} em uma ou duas frases: o que ela precisa escolher.]\n\n[O preço depois da luta${b.armas.length?', ligado a '+b.armas.join(', '):''}.]\n\nFamília ${c.fam||'__'}. ${b.kongen?'Kongen: '+b.kongen+'. ':''}[Fecho: como os outros a veem.]`}
+function pedido(c){return `Você conhece o universo Kongyo (Kongyō = energia da alma, Núcleo Anímico, 4 variações; Mana = energia do sangue, Núcleo Etéreo; Makons têm Núcleo Dual; Núcleos Simples/Expandido/Singular limitam o poder; Eido-Kon: Phyren, Animexus, Nythra).\n\nSELEÇÃO:\n${resumo(c)}\nMarca da família: ${c.marca||'—'}\nLaços: ${c.lacos||'—'}\n\nMINHA VISÃO: ${c.vis||'(use só a seleção)'}\n\nPEDIDO: escreva a descrição dessa personagem em texto corrido, 4 a 5 parágrafos, pouco técnico mas interessante. Comece pela pessoa, não pelo sistema. Mostre como a marca da família muda cada especialização, cada uma aparecendo em ação. A arma ou objeto precisa ter sentido dentro do poder. Explique o limite do Núcleo em 1 ou 2 frases só. Termine no preço humano e na família. Sem frases de efeito repetidas. Nenhum poder forte a ponto de tirar a graça da história.\n\nEXEMPLO DO ESTILO QUE EU QUERO:\n${OLEV}`}
+function ficha(c){const t=S.tab,tabs=[['ficha','Ficha'],['montar','Montar'],['desc','Descrição'],['gal','Galeria']].map(([k,n])=>`<button class="${t===k?'on':''}" data-a="tab" data-v="${k}">${n}</button>`).join('');let b='';
+if(t==='ficha')b=`<label class="md">Nome</label><input data-f="name" value="${esc(c.name)}"><label class="md">Idade</label><input data-f="age" value="${esc(c.age)}"><label class="md">Família (cria a pasta da família sozinha)</label><input data-f="fam" list="fl" value="${esc(c.fam)}"><datalist id="fl">${E('fam').map(f=>`<option value="${esc(f.name)}">`).join('')}</datalist><label class="md">Grupo / aliança (ex.: trio de Cornélios)</label><input data-f="grp" value="${esc(c.grp)}"><label class="md">Marca da família (como ela muda cada especialização)</label><textarea data-f="marca">${esc(c.marca)}</textarea><label class="md">Laços (outras famílias, ferreiros, grupos)</label><textarea data-f="lacos">${esc(c.lacos)}</textarea><label class="md">Notas</label><textarea data-f="notes">${esc(c.notes)}</textarea>${symRow(c)}<button data-a="del">${S.arm==='c'?'Toque de novo para apagar':'Apagar personagem'}</button>`;
+if(t==='montar')b=montar(c);
+if(t==='desc')b=`<textarea data-f="desc" style="min-height:260px">${esc(c.desc)}</textarea><label class="md">Minha visão (vai no pedido para o Claude)</label><textarea data-f="vis">${esc(c.vis)}</textarea><div class="row"><button class="p" data-a="gen">Montar esqueleto</button><button data-a="ped">Pedido para o Claude</button></div>${S.out?`<div class="card"><pre>${esc(S.out)}</pre></div><button data-a="cp">Copiar</button> <button data-a="usar">Usar como descrição</button>`:''}<p class="md">${S.msg}</p>`;
+if(t==='gal')b=`<div class="row"><select id="lb" style="width:auto"><option>Ação</option><option>Estática</option><option>Outra</option></select><input type="file" id="fi" accept="image/*" multiple style="width:auto"></div><div class="grid">${c.photos.map((p,i)=>`<div><img src="${p.src}" data-a="zoom" data-v="${i}"><div class="md">${esc(p.l)}</div><button data-a="dp" data-v="${i}">${S.arm==='p'+i?'Confirmar':'Apagar'}</button></div>`).join('')}</div>`;
+return `<button data-a="v" data-v="home">← Voltar</button><h2>${esc(c.name)}</h2><div class="tabs">${tabs}</div>${b}`}
+function render(){const a=document.getElementById('app'),c=ch();a.innerHTML=S.v==='ficha'&&c?ficha(c):S.v==='ent'?(S.eid?entForm():entList()):S.v==='glos'?glos():S.v==='mais'?mais():S.v==='arm'?arm():S.v==='bkp'?bkp():home();
+const fi=document.getElementById('fi');if(fi)fi.onchange=()=>upl(fi.files);const im=document.getElementById('imp');if(im)im.onchange=()=>imp(im.files[0]);
+const cur={home:'home',ficha:'home',ent:S.k==='fam'?'fam':'mundo',glos:'glos',mais:'mais',arm:'mais',bkp:'mais'}[S.v];document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.v===cur))}
+document.addEventListener('input',e=>{const t=e.target,c=ch();if(t.dataset.a==='q'){S.q=t.value;const p=t.selectionStart;render();const n=document.querySelector('[data-a=q]');n.focus();n.setSelectionRange(p,p);return}
+if(t.dataset.a==='gq'){S.gq=t.value;document.getElementById('gb').innerHTML=GL();return}
+if(t.dataset.e){const x=E(S.k).find(y=>y.id===S.eid);if(!x)return;if(t.dataset.e==='name'&&S.k==='fam')S.db.chars.forEach(y=>{if(same(y.fam,x.name))y.fam=t.value});x[t.dataset.e]=t.value;save();return}
+if(t.dataset.f&&c){setPath(c,t.dataset.f,t.type==='checkbox'?t.checked:t.type==='number'?Math.min(+t.max,Math.max(+t.min,+t.value||1)):t.value);save();if(t.type==='checkbox')render()}});
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-a]');if(!t||t.tagName==='INPUT')return;if(t.id==='ov'){}
+const a=t.dataset.a,v=t.dataset.v,k=t.dataset.k,c=ch();
+if(a==='nav'){S.arm='';S.eid=null;S.out='';S.msg='';if(v==='fam'||v==='mundo'){S.v='ent';S.k=v==='fam'?'fam':(S.k==='dom'?'dom':'prov')}else S.v=v}
+else if(a==='sk'){S.k=v;S.eid=null}
+else if(a==='gl'){S.gl=v}
+else if(a==='ne'){const e={id:'e'+Date.now(),name:'Novo(a)'};E(S.k).push(e);S.eid=e.id}
+else if(a==='oe'){S.eid=v}
+else if(a==='oe2'){S.k=k;S.eid=v}
+else if(a==='eb'){S.eid=null}
+else if(a==='de'){if(S.arm==='e'){S.db.ent[S.k]=E(S.k).filter(x=>x.id!==S.eid);S.eid=null;S.arm=''}else{S.arm='e';render();return}}
+else if(a==='mv'){S.v=v}
+else if(a==='v'){S.v=v;S.msg='';S.out=''}else if(a==='new'){const n=newC();S.db.chars.push(n);S.cur=n.id;S.v='ficha';S.tab='ficha'}
+else if(a==='open'){S.cur=v;S.v='ficha';S.tab='ficha';S.out='';S.msg=''}
+else if(a==='tab'){S.tab=v;S.out='';S.msg=''}
+else if(a==='ts'){c.b[k]=c.b[k]===v&&k!=='nivel'?'':v}
+else if(a==='tm'){const L=c.b[k],i=L.indexOf(v);if(i>=0)L.splice(i,1);else if(L.length<lim(c).mesp)L.push(v)}
+else if(a==='tv'){const L=c.b.vari,i=L.indexOf(v);if(i>=0){L.splice(i,1);c.b.esp=c.b.esp.filter(x=>!get('vari',v).subs.some(s=>s.id===x))}else if(L.length<lim(c).vari)L.push(v)}
+else if(a==='te'){const L=c.b.esp,i=L.indexOf(v);i>=0?L.splice(i,1):L.push(v)}
+else if(a==='tw'){const L=c.b.armas,i=L.indexOf(v);i>=0?L.splice(i,1):L.push(v)}
+else if(a==='del'){if(S.arm==='c'){S.db.chars=S.db.chars.filter(x=>x.id!==c.id);S.v='home';S.arm=''}else{S.arm='c';render();return}}
+else if(a==='dp'){if(S.arm==='p'+v){c.photos.splice(+v,1);S.arm=''}else{S.arm='p'+v;render();return}}
+else if(a==='zoom'){const o=document.getElementById('ov');o.innerHTML=`<img src="${c.photos[+v].src}">`;o.style.display='grid';o.onclick=()=>o.style.display='none';return}
+else if(a==='gen'){S.out=gen(c);S.msg=''}
+else if(a==='ped'){S.out=pedido(c);S.msg='Copie e cole numa conversa com o Claude.'}
+else if(a==='usar'){c.desc=S.out;S.msg='Salvo na ficha.'}
+else if(a==='cp'){try{await navigator.clipboard.writeText(S.out);S.msg='Copiado.'}catch(x){S.msg='Não consegui copiar sozinho; selecione o texto acima e copie.'}}
+else if(a==='ra'){S.db.armas.splice(+v,1)}
+else if(a==='aa'){const n=document.getElementById('na').value.trim();if(n)S.db.armas.push({n,s:'✧'})}
+else if(a==='exp'){const j=JSON.stringify(S.db);try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'kongyo-backup.json',data:j});S.msg='Backup salvo.'}catch(x){S.out=j;S.msg='Copie o texto abaixo e guarde num arquivo .json.'}}
+save();render()});
+
+(async()=>{const d=await load();if(d&&d.chars)S.db=d;S.db.ent=S.db.ent||{fam:[],prov:[],dom:[]};if(!S.db.chars.length&&!S.db.seeded)seed();S.db.seeded=1;render()})();
+</script></body></html>
